@@ -241,7 +241,7 @@ Each ticket names its model and effort in its Fleet section.
 
 - **Intent brief:** the Linear project's description. It states the problem, users, definition of done, non-goals, constraints, decisions, release checks, and a graph of every ticket, and ends with an `Approved:` line.
 - **Definition of done:** what a user can see or do when the feature ships. Every ticket serves part of it; nothing else is built.
-- **Integration branch:** `feat/<project>` (for `fleet-run`, receiving ticket PRs) or `wave/<n>-<slug>` (a **wave integration branch** for `fleet-wave`, receiving accepted child branch merges with no per-ticket PRs). One PR takes it to `main`.
+- **Integration branch:** `feat/<project>` (for `fleet-run`, receiving ticket PRs) or `wave/<n>-<slug>` (a **wave integration branch** for `fleet-wave`, receiving accepted child branch merges with no per-ticket PRs). One PR takes it to the default branch.
 - **Run log:** the record of every attempt (worker, machine, model, PR, decisions, open questions). It lives in Linear for the whole run, so a restarted or compacted orchestrator, or a different model, can resume from it.
 - **Evidence packet:** what you review at the end: a recording or transcripts of the feature working, each acceptance criterion linked to its proof, and the decisions made for you.
 - **Escalation batch:** the few questions only you can answer (product rules, missing secrets, scope gaps, blocked tickets), asked together as soon as everything that does not need an answer is moving.
