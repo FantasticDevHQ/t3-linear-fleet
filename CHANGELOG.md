@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **`fleet-wave` 1.0.0:** New sibling orchestrator to `fleet-run` for shipping a Linear wave (`Wave N: …`) onto one **wave integration branch** (`wave/<n>-<slug>`) without per-ticket PRs: parallel isolated worktrees per child issue, cross-provider `fleet-review` on each child branch head, `--no-ff` joins into `wave/<n>-<slug>`, one draft wave PR into the default branch that flips ready once all shipping children have joined (running CI and E2E once on the joined tree), final-head acceptance, merge on green, dev deploy verification, and rollover to the next wave.
+
 - **Lessons from a three-day live fleet run** (18 planned tickets, about 220 observations). The orchestrator kept writing code, growing scope, deciding product rules, and merging on its own checks; it stalled silently for hours when wake-ups were lost; and workers started from stale bases and claimed reviews they had run themselves.
   - `fleet-run` 2.2.0:
     - New **Ground rules**, read again after every resume or provider switch: the orchestrator never edits, commits, pushes, resolves conflicts, or runs gates in a product repository (with a self-check before any commit or push); the approved plan is the whole scope (no moved criteria, splits, or tickets outside the project; follow-ups unfiled or in Backlog only; idle capacity is no reason); product rules (caps, limits, prices, user-facing steps) are the user's; budgets are hard and the orchestrator never approves a head; environment failures use no budget; safe reversible defaults are taken instead of asked.
