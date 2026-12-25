@@ -241,7 +241,7 @@ Each ticket names its model and effort in its Fleet section.
 
 - **Intent brief:** the Linear project's description. It states the problem, users, definition of done, non-goals, constraints, decisions, release checks, and a graph of every ticket, and ends with an `Approved:` line.
 - **Definition of done:** what a user can see or do when the feature ships. Every ticket serves part of it; nothing else is built.
-- **Integration branch:** `feat/<project>`. Ticket PRs merge here; one feature PR takes it to `main`.
+- **Integration branch:** `feat/<project>` (for `fleet-run`, receiving ticket PRs) or `wave/<n>-<slug>` (a **wave integration branch** for `fleet-wave`, receiving accepted child branch merges with no per-ticket PRs). One PR takes it to the default branch.
 - **Run log:** the record of every attempt (worker, machine, model, PR, decisions, open questions). It lives in Linear for the whole run, so a restarted or compacted orchestrator, or a different model, can resume from it.
 - **Evidence packet:** what you review at the end: a recording or transcripts of the feature working, each acceptance criterion linked to its proof, and the decisions made for you.
 - **Escalation batch:** the few questions only you can answer (product rules, missing secrets, scope gaps, blocked tickets), asked together as soon as everything that does not need an answer is moving.
@@ -335,6 +335,14 @@ With "stack dependent tickets", a ticket whose only blocker has an open, green P
 
 `fleet-review` gets an independent review from a different provider than the one that wrote the code. `fleet-panel-review` asks three flagship models from three providers for scored verdicts on a plan or a large feature.
 
+**Ship a single wave without per-ticket PRs**
+
+```text
+/fleet-wave Wave 2
+```
+
+Dispatches each child ticket in its own worktree and branch, runs cross-provider review on each child branch head, merges accepted commits (`--no-ff`) into `wave/<n>-<slug>`, keeps one draft wave PR while the wave fills so CI runs once when ready, merges on green, and rolls into the next wave.
+
 **Build one ticket yourself**
 
 ```text
@@ -351,6 +359,7 @@ Builds a single ticket to the worker contract: the smallest change, proof for ev
 | [fleet-plan](./skills/fleet-plan/SKILL.md) | Ready (3.3.0) | Plans a feature as a Linear project: intent brief, one batch of questions with defaults, a cold read, the fewest tickets, EARS requirements traced to acceptance criteria provable inside the PR, and a readiness gate. |
 | [fleet-models](./skills/fleet-models/SKILL.md) | Ready (1.3.0) | Classifies your favorite models in T3 Code once (intelligence, taste, cost, best use) from suggested defaults you confirm, asks again only about new favorites, keeps optional per-provider notes (ticket kinds to avoid, budget caps), and holds the rule for picking each ticket's model. |
 | [fleet-run](./skills/fleet-run/SKILL.md) | Ready (2.2.0) | The orchestrator, which never writes code: preflight, integration branch, foundation first, dispatch on blockers across T3 Code machines and providers, merge and freeze rules, takeovers, wake-ups and a watchdog, batched escalation, feature review, and the evidence packet. |
+| [fleet-wave](./skills/fleet-wave/SKILL.md) | Ready (1.0.0) | Orchestrates a Linear wave (`Wave N: …`) onto one wave integration branch (`wave/<n>-<slug>`) with no per-ticket PRs: parallel child worktrees, cross-provider review per child head, `--no-ff` joins, one draft-to-ready wave PR so CI runs once, merge on green, dev deploy check, and next-wave rollover. |
 | [fleet-refresh](./skills/fleet-refresh/SKILL.md) | Ready (2.1.0) | `/fleet-refresh <Linear project URL>`: audits a project written to an older standard and rewrites it in place to the fleet spec, keeping IDs and history, so `fleet-run` can execute it. |
 | [fleet-worker](./skills/fleet-worker/SKILL.md) | Ready (2.2.0) | The worker brief: intent, smallest change, proof, ownership through green, escalation to the orchestrator, fixed report line. |
 | [fleet-gate](./skills/fleet-gate/SKILL.md) | Ready (2.2.0) | Ticket and final merge gates, PR watching without polling, event routing, and the freeze on a red integration branch. |
