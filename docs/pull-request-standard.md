@@ -176,24 +176,17 @@ failure. Run `npm run test:pr-standard` to test the validator and bot behavior.
 
 ## CI compute
 
-The metadata job uses `ubicloud-standard-2-ubuntu-2404`, the repository's default
-Linux UbiCloud runner. Existing test and deployment jobs keep their configured
-UbiCloud sizes. npm provenance publishing requires a supported GitHub-hosted
-build/publish job under an approved runner exception; new exceptions require
-explicit owner approval. Keep ordinary verification on UbiCloud and follow the
-[npm release standard](release-standard.md). GitHub Actions schedules these workflows; repository Actions and
-the UbiCloud integration's repository access must both remain enabled. A queued
-job without a runner calls for checking integration access, not changing providers.
+As a public OSS repository, all CI, metadata, and verification jobs use
+GitHub-hosted `ubuntu-24.04` runners. GitHub Actions schedules these workflows;
+repository Actions must remain enabled.
 
 `pull_request_target` loads the workflow and trusted checkout from the PR's base
 branch. A runner-label migration therefore takes effect for automatic metadata
 checks after it reaches that base. Before merge, a maintainer can dispatch the
 metadata workflow from the reviewed migration branch against an existing PR to
 verify the new runner. After merge, dispatch from main to confirm the normal path.
-Verify the actual job's labels, runner name/ID and terminal result through the
-Actions jobs API before describing it as a successful UbiCloud run. Metadata
-validation keeps its existing permissions, five-minute bound and trusted-code
-checkout; it never runs a PR's untrusted head with write permissions.
+Metadata validation keeps its existing permissions, five-minute bound and
+trusted-code checkout; it never runs a PR's untrusted head with write permissions.
 
 Metadata bodies accept LF, CRLF and lone CR line endings. If the metadata API or
 feedback update fails after the head is known, the enforcer attempts a failure
